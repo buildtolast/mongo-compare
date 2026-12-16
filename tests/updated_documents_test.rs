@@ -107,7 +107,8 @@ async fn test_updated_documents_nested_and_array_changes() -> Result<()> {
     };
 
     let found = sample_updated.iter().find(|actual| {
-        actual.identifier == expected_updated.identifier && actual.changes == expected_updated.changes
+        actual.identifier == expected_updated.identifier
+            && actual.changes == expected_updated.changes
     });
 
     assert!(
@@ -209,11 +210,7 @@ async fn test_find_field_diffs() -> Result<()> {
         "Should identify 2 changed fields"
     );
 
-    let field_names: Vec<String> = diff
-        .changed_fields
-        .iter()
-        .map(|f| f.path.clone())
-        .collect();
+    let field_names: Vec<String> = diff.changed_fields.iter().map(|f| f.path.clone()).collect();
 
     assert!(
         field_names.contains(&"name".to_string()),

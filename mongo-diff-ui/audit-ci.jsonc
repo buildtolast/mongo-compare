@@ -1,0 +1,17 @@
+{
+  "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
+  // Fail on moderate, high and critical advisories.
+  "moderate": true,
+  // Every allowed advisory needs a reason. Remove entries as soon as the fix lands.
+  "allowlist": [
+    // Dev/test tooling only (not shipped). Cleared by upgrading vitest 3 -> 5 and eslint 8 -> 10 (semver-major).
+    "GHSA-82fw-gwwq-j7x9", // @vitest/mocker
+    "GHSA-qxg6-89mg-rqv8", // @vitest/mocker
+    "GHSA-5gmw-xhrv-c9v3", // tinypool (via vitest)
+    "GHSA-85c8-ppgw-ccpr", // tinypool (via vitest)
+    "GHSA-3g3m-2fjr-6pw4", // glob (via @vitest/coverage-v8, eslint)
+    "GHSA-c6wh-w8c3-cv3g", // glob
+    "GHSA-g3hv-75wg-m249", // minimatch (via @vitest/coverage-v8)
+    "GHSA-c859-jr93-m5j4"  // minimatch
+  ]
+}

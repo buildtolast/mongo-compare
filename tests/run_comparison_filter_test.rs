@@ -73,14 +73,8 @@ fn base_request(
     collection: &str,
 ) -> serde_json::Map<String, Value> {
     let mut map = serde_json::Map::new();
-    map.insert(
-        "source_connection_string".to_string(),
-        json!(MONGO_URI),
-    );
-    map.insert(
-        "target_connection_string".to_string(),
-        json!(MONGO_URI),
-    );
+    map.insert("source_connection_string".to_string(), json!(MONGO_URI));
+    map.insert("target_connection_string".to_string(), json!(MONGO_URI));
     map.insert("database".to_string(), json!(source_db));
     map.insert("target_database".to_string(), json!(target_db));
     map.insert("collections".to_string(), json!([collection]));

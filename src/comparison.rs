@@ -420,7 +420,9 @@ fn find_nested_diffs(
                 result.push(ChangeField {
                     path: new_path.join("."),
                     old_value: None,
-                    new_value: Some(strip_quotes(&serde_json::to_string(after_obj.get(key).unwrap())?)),
+                    new_value: Some(strip_quotes(&serde_json::to_string(
+                        after_obj.get(key).unwrap(),
+                    )?)),
                     change_type: "added".to_string(),
                 });
             }
