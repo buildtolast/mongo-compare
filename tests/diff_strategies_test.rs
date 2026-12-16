@@ -23,11 +23,7 @@ async fn test_diff_strategy_all() -> Result<()> {
         "Should identify 2 changed fields with All strategy"
     );
 
-    let field_names: Vec<String> = diff
-        .changed_fields
-        .iter()
-        .map(|f| f.path.clone())
-        .collect();
+    let field_names: Vec<String> = diff.changed_fields.iter().map(|f| f.path.clone()).collect();
 
     assert!(
         field_names.contains(&"name".to_string()),
@@ -61,11 +57,7 @@ async fn test_diff_strategy_whitelist() -> Result<()> {
         "Should identify 2 changed fields with whitelist strategy"
     );
 
-    let field_names: Vec<String> = diff
-        .changed_fields
-        .iter()
-        .map(|f| f.path.clone())
-        .collect();
+    let field_names: Vec<String> = diff.changed_fields.iter().map(|f| f.path.clone()).collect();
 
     assert!(
         field_names.contains(&"name".to_string()),
@@ -146,11 +138,7 @@ async fn test_diff_strategy_blacklist() -> Result<()> {
         "Should identify 1 changed field with blacklist strategy"
     );
 
-    let field_names: Vec<String> = diff
-        .changed_fields
-        .iter()
-        .map(|f| f.path.clone())
-        .collect();
+    let field_names: Vec<String> = diff.changed_fields.iter().map(|f| f.path.clone()).collect();
 
     assert!(
         field_names.contains(&"name".to_string()),
@@ -227,11 +215,7 @@ async fn test_diff_strategy_deep_equality() -> Result<()> {
         "Should identify 1 changed field (name) with deep equality strategy"
     );
 
-    let field_names: Vec<String> = diff
-        .changed_fields
-        .iter()
-        .map(|f| f.path.clone())
-        .collect();
+    let field_names: Vec<String> = diff.changed_fields.iter().map(|f| f.path.clone()).collect();
 
     assert!(
         field_names.contains(&"name".to_string()),
@@ -262,11 +246,7 @@ async fn test_diff_strategy_deep_equality_with_nested_change() -> Result<()> {
         "Should identify 1 changed field (name) with deep equality strategy"
     );
 
-    let field_names: Vec<String> = diff
-        .changed_fields
-        .iter()
-        .map(|f| f.path.clone())
-        .collect();
+    let field_names: Vec<String> = diff.changed_fields.iter().map(|f| f.path.clone()).collect();
 
     assert!(
         field_names.contains(&"name".to_string()),

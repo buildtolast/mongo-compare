@@ -17,7 +17,7 @@ async fn main() -> AnyResult<()> {
                     .allowed_origin("http://127.0.0.1")
                     .allow_any_method()
                     .allow_any_header()
-                    .max_age(3600)
+                    .max_age(3600),
             )
             .configure(configure_app)
     })

@@ -1,11 +1,11 @@
-use actix_web::{web, HttpResponse};
-use futures_util::TryStreamExt;
-use mongodb::bson::{doc, Document};
 use crate::{
     comparison::compare_documents,
     mongo::{connect_to_mongo, get_collection},
     types::{ComparisonResult, CreatedDiff, DeletedDiff, DiffStrategy, UpdatedDiff},
 };
+use actix_web::{web, HttpResponse};
+use futures_util::TryStreamExt;
+use mongodb::bson::{doc, Document};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize)]
@@ -19,9 +19,7 @@ struct TestConnectionResponse {
     message: String,
 }
 
-pub async fn test_connection(
-    req: web::Json<TestConnectionRequest>,
-) -> HttpResponse {
+pub async fn test_connection(req: web::Json<TestConnectionRequest>) -> HttpResponse {
     match connect_to_mongo(&req.connection_string).await {
         Ok(_) => HttpResponse::Ok().json(TestConnectionResponse {
             success: true,
@@ -45,9 +43,7 @@ struct GetDatabasesResponse {
     databases: Vec<String>,
 }
 
-pub async fn get_databases(
-    req: web::Json<GetDatabasesRequest>,
-) -> HttpResponse {
+pub async fn get_databases(req: web::Json<GetDatabasesRequest>) -> HttpResponse {
     let client = match connect_to_mongo(&req.connection_string).await {
         Ok(c) => c,
         Err(e) => {
@@ -82,9 +78,7 @@ struct GetCollectionsResponse {
     collections: Vec<String>,
 }
 
-pub async fn get_collections(
-    req: web::Json<GetCollectionsRequest>,
-) -> HttpResponse {
+pub async fn get_collections(req: web::Json<GetCollectionsRequest>) -> HttpResponse {
     let client = match connect_to_mongo(&req.connection_string).await {
         Ok(c) => c,
         Err(e) => {
@@ -126,8 +120,9 @@ pub struct RunComparisonRequest {
 fn build_filter_doc(filter: &Option<serde_json::Value>) -> Result<Document, String> {
     match filter {
         None => Ok(doc! {}),
-        Some(value) => mongodb::bson::to_document(value)
-            .map_err(|e| format!("Invalid filter JSON: {}", e)),
+        Some(value) => {
+            mongodb::bson::to_document(value).map_err(|e| format!("Invalid filter JSON: {}", e))
+        }
     }
 }
 
@@ -137,9 +132,7 @@ struct RunComparisonResponse {
     result: ComparisonResult,
 }
 
-pub async fn run_comparison(
-    req: web::Json<RunComparisonRequest>,
-) -> HttpResponse {
+pub async fn run_comparison(req: web::Json<RunComparisonRequest>) -> HttpResponse {
     let source_client = match connect_to_mongo(&req.source_connection_string).await {
         Ok(c) => c,
         Err(e) => {
@@ -180,7 +173,13 @@ pub async fn run_comparison(
             }
         };
 
-        let target_coll = match get_collection(&target_client, req.target_database.as_ref().unwrap_or(&req.database), collection).await {
+        let target_coll = match get_collection(
+            &target_client,
+            req.target_database.as_ref().unwrap_or(&req.database),
+            collection,
+        )
+        .await
+        {
             Ok(c) => c,
             Err(e) => {
                 return HttpResponse::BadRequest().json(serde_json::json!({
